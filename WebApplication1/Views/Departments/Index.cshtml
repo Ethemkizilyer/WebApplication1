@@ -1,0 +1,60 @@
+@model IEnumerable<WebApplication1.Models.Department>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Departmanlar";
+}
+
+<div class="pt-3">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0"><i class="bi bi-diagram-3-fill"></i> Departmanlar</h2>
+        @if (ViewBag.CurrentUserRole == "Admin")
+        {
+            <a href="/Departments/Create" class="btn btn-primary"><i class="bi bi-folder-plus"></i> Yeni Departman</a>
+        }
+    </div>
+
+    <div class="row g-3">
+        @foreach (var dept in Model)
+        {
+            <div class="col-md-4">
+                <div class="card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h5 class="fw-bold mb-1">@dept.Name</h5>
+                            <p class="text-muted small mb-2">@(dept.Description ?? "Açıklama yok")</p>
+                        </div>
+                        <span class="badge bg-primary rounded-pill">@dept.Employees.Count personel</span>
+                    </div>
+
+                    <div class="mb-3">
+                        <small class="text-muted">Müdür:</small>
+                        <span class="fw-semibold">@(dept.Manager?.FullName ?? "—")</span>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-auto">
+                        <a href="/Departments/Details/@dept.Id" class="btn btn-sm btn-outline-info flex-grow-1">
+                            <i class="bi bi-eye"></i> Detay
+                        </a>
+                        @if (ViewBag.CurrentUserRole == "Admin")
+                        {
+                            <a href="/Departments/Edit/@dept.Id" class="btn btn-sm btn-outline-warning">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="/Departments/Delete/@dept.Id" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="card text-center py-5 text-muted">
+            <i class="bi bi-inbox" style="font-size:48px;"></i>
+            <p class="mt-2">Kayıtlı departman bulunamadı.</p>
+        </div>
+    }
+</div>

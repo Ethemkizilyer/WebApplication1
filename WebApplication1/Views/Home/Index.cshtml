@@ -1,0 +1,123 @@
+@model WebApplication1.Models.ViewModels.DashboardViewModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="pt-3">
+    <h2 class="fw-bold mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h2>
+
+    <!-- İSTATİSTİK KARTLARI -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-3 me-3 d-flex align-items-center justify-content-center"
+                         style="width:50px;height:50px;background:#e3f2fd;">
+                        <i class="bi bi-people-fill" style="font-size:22px;color:#1976d2;"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted" style="font-size:13px;">Toplam Personel</div>
+                        <div class="fs-4 fw-bold">@Model.TotalEmployees</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-3 me-3 d-flex align-items-center justify-content-center"
+                         style="width:50px;height:50px;background:#e8f5e9;">
+                        <i class="bi bi-person-check-fill" style="font-size:22px;color:#388e3c;"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted" style="font-size:13px;">Aktif Personel</div>
+                        <div class="fs-4 fw-bold">@Model.ActiveEmployees</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-3 me-3 d-flex align-items-center justify-content-center"
+                         style="width:50px;height:50px;background:#fff3e0;">
+                        <i class="bi bi-diagram-3-fill" style="font-size:22px;color:#f57c00;"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted" style="font-size:13px;">Departman Sayısı</div>
+                        <div class="fs-4 fw-bold">@Model.TotalDepartments</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card p-3">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-3 me-3 d-flex align-items-center justify-content-center"
+                         style="width:50px;height:50px;background:#fce4ec;">
+                        <i class="bi bi-cash-stack" style="font-size:22px;color:#c2185b;"></i>
+                    </div>
+                    <div>
+                        <div class="text-muted" style="font-size:13px;">Aylık Maaş Toplamı</div>
+                        <div class="fs-4 fw-bold">@Model.TotalSalaryCost.ToString("N0") ₺</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <!-- DEPARTMAN İSTATİSTİKLERİ -->
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-bar-chart-fill"></i> Departman Bazlı Dağılım</h5>
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Departman</th>
+                            <th class="text-center">Personel</th>
+                            <th class="text-end">Maaş Toplamı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var stat in Model.DepartmentStats)
+                        {
+                            <tr>
+                                <td><i class="bi bi-folder-fill text-primary"></i> @stat.DepartmentName</td>
+                                <td class="text-center"><span class="badge bg-primary rounded-pill">@stat.EmployeeCount</span></td>
+                                <td class="text-end">@stat.TotalSalary.ToString("N0") ₺</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SON EKLENEN PERSONELLER -->
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-clock-history"></i> Son Eklenen Personeller</h5>
+                <div class="list-group list-group-flush">
+                    @foreach (var emp in Model.RecentEmployees)
+                    {
+                        <div class="list-group-item d-flex align-items-center px-0">
+                            <div class="avatar me-3">@emp.FullName.Substring(0,1)</div>
+                            <div class="flex-grow-1">
+                                <div class="fw-semibold">@emp.FullName</div>
+                                <small class="text-muted">@emp.DepartmentName • @emp.HireDate.ToString("dd.MM.yyyy")</small>
+                            </div                            @if (emp.IsActive)
+                            {
+                                <span class="badge bg-success">Aktif</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Pasif</span>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

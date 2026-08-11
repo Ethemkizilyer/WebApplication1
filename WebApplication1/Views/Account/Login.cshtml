@@ -1,0 +1,58 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Giriş";
+}
+
+<div class="d-flex align-items-center justify-content-center" style="min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="card shadow-lg" style="width: 420px; border-radius: 16px;">
+        <div class="card-body p-5">
+            <div class="text-center mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                     style="width:64px;height:64px;background:linear-gradient(135deg,#667eea,#764ba2);">
+                    <i class="bi bi-building-fill-gear text-white" style="font-size:28px;"></i>
+                </div>
+                <h3 class="fw-bold mb-1">Personel Yönetimi</h3>
+                <p class="text-muted mb-0">Devam etmek için giriş yapın</p>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger" role="alert">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <div>@error.ErrorMessage</div>
+                    }
+                </div>
+            }
+
+            <form asp-action="Login" method="post">
+                <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold"><i class="bi bi-person"></i> Kullanıcı Adı</label>
+                    <input type="text" name="Username" class="form-control form-control-lg" placeholder="kullanıcı adı" required autofocus />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold"><i class="bi bi-lock"></i> Şifre</label>
+                    <input type="password" name="Password" class="form-control form-control-lg" placeholder="şifre" required />
+                </div>
+
+                <div class="form-check mb-4">
+                    <input type="checkbox" name="RememberMe" class="form-check-input" id="rememberMe" />
+                    <label class="form-check-label text-muted" for="rememberMe">Beni hatırla</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100" style="border-radius:10px;">
+                    <i class="bi bi-box-arrow-in-right"></i> Giriş Yap
+                </button>
+            </form>
+
+            <div class="mt-4 p-3 bg-light rounded" style="font-size: 13px;">
+                <strong>Test Kullanıcıları:</strong><br />
+                <span class="text-muted">Admin: <code>admin</code> / <code>Admin123!</code></span><br />
+                <span class="text-muted">User: <code>ahmet</code> / <code>User123!</code></span>
+            </div>
+        </div>
+    </div>
+</div>

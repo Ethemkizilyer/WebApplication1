@@ -1,0 +1,92 @@
+@model WebApplication1.Models.Employee
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Personel Detayı";
+}
+
+<div class="pt-3">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0"><i class="bi bi-person-vcard"></i> Personel Detayı</h2>
+        <a href="/Employees" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Geri</a>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <div class="avatar mx-auto mb-3" style="width:80px;height:80px;font-size:32px;">@Model.FullName.Substring(0,1)</div>
+                <h4 class="fw-bold mb-1">@Model.FullName</h4>
+                <p class="text-muted mb-2">@Model.Department?.Name</p>
+                <div class="d-flex justify-content-center gap-2">
+                    @if (Model.IsActive)
+                    {
+                        <span class="badge bg-success">Aktif</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Pasif</span>
+                    }
+                    @if (Model.Role == WebApplication1.Models.UserRole.Admin)
+                    {
+                        <span class="badge bg-danger">Yönetici</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-primary">Personel</span>
+                    }
+                </div>
+                @if (ViewBag.CurrentUserRole == "Admin")
+                {
+                    <div class="mt-3 d-flex gap-2 justify-content-center">
+                        <a href="/Employees/Edit/@Model.Id" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i> Düzenle</a>
+                        <a href="/Employees/Delete/@Model.Id" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> Sil</a>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-info-circle"></i> Kişisel Bilgiler</h5>
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr>
+                            <td style="width:150px;" class="text-muted">Kullanıcı Adı</td>
+                            <td class="fw-semibold">@Model.Username</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">E-posta</td>
+                            <td class="fw-semibold"><i class="bi bi-envelope"></i> @Model.Email</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Telefon</td>
+                            <td class="fw-semibold"><i class="bi bi-telephone"></i> @Model.PhoneNumber</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Departman</td>
+                            <td class="fw-semibold"><i class="bi bi-folder"></i> @Model.Department?.Name</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">İşe Başlama</td>
+                            <td class="fw-semibold">@Model.HireDate.ToString("dd.MM.yyyy")</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Maaş</td>
+                            <td class="fw-semibold">@Model.Salary.ToString("N0") ₺</td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Kayıt Tarihi</td>
+                            <td class="fw-semibold">@Model.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        </tr>
+                        @if (Model.UpdatedDate.HasValue)
+                        {
+                            <tr>
+                                <td class="text-muted">Son Güncelleme</td>
+                                <td class="fw-semibold">@Model.UpdatedDate.Value.ToString("dd.MM.yyyy HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
